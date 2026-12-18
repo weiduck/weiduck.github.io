@@ -1,0 +1,27 @@
+title: 模術師葦達
+subtitle: 永遠要把人當成是目的。——康德
+description: 模術師葦達的個人網誌。專欄「模術師週刊」每週五出刊。
+author: 模術師葦達
+language: zh-TW
+timezone: Asia/Taipei
+url: https://weiduck.github.io
+root: /
+permalink: :title/
+new_post_name: :title.md
+post_asset_folder: false
+index_generator:
+  per_page: 10
+  order_by: -date
+pagination_dir: page
+skip_render:
+  - weiduck-weekly/**
+category_map:
+  模術師週刊: weekly
+theme: fluid
+search:
+  path: local-search.xml
+  field: post
+  content: true
+marked:
+  gfm: true
+  breaks: false

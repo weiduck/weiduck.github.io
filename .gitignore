@@ -1,0 +1,6 @@
+site/node_modules/
+site/public/
+site/db.json
+site/source/_posts/
+site/source/images/
+.DS_Store
