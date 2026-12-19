@@ -23,7 +23,7 @@ for f in sorted(repo.glob("issues/issue-*.md")):
     has_cover = (repo / "images" / f"issue-{n}.jpg").exists()
     fm = ["---", f'title: "{title}"', f"date: {date} 06:00:00", f"abbrlink: issue-{n}", "categories: [模術師週刊]"]
     if has_cover:
-        fm += [f"cover: {cover}"]
+        fm += [f"index_img: {cover}", f"banner_img: {cover}"]
     fm += ["---", ""]
     (posts / f"issue-{n}.md").write_text("\n".join(fm) + body + "\n", encoding="utf-8")
     print("built", f.name, date)
