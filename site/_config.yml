@@ -17,7 +17,7 @@ skip_render:
   - weiduck-weekly/**
 category_map:
   模術師週刊: weekly
-theme: solitude
+theme: anzhiyu
 search:
   path: local-search.xml
   field: post

@@ -8,4 +8,4 @@
 
 ## 網站
 
-https://weiduck.github.io/ （Hexo + Solitude 主題；2026-12-18 前的舊網址 /weiduck-weekly/ 會自動轉到這裡）。週刊新一期照常寫在 `issues/issue-N.md`（會自動歸到「模術師週刊」專欄），一般網誌文章寫在 `posts/檔名.md`（自己寫 front matter：title、date）、圖放 `images/`，push 到 main 後 GitHub Actions 會自動用 `scripts/build_site.py` 轉檔並重建網站。網站設定在 `site/`。
+https://weiduck.github.io/ （Hexo + AnZhiYu 主題；2026-12-18 前的舊網址 /weiduck-weekly/ 會自動轉到這裡）。週刊新一期照常寫在 `issues/issue-N.md`（會自動歸到「模術師週刊」專欄），一般網誌文章寫在 `posts/檔名.md`（自己寫 front matter：title、date）、圖放 `images/`，push 到 main 後 GitHub Actions 會自動用 `scripts/build_site.py` 轉檔並重建網站。網站設定在 `site/`。

@@ -1,0 +1,98 @@
+# AnZhiYu 主題設定（只寫跟預設不同的地方，其餘用主題預設）
+menu:
+  首頁: / || anzhiyu-icon-house
+  模術師週刊: /categories/weekly/ || anzhiyu-icon-book
+  彙整: /archives/ || anzhiyu-icon-box-archive
+  關於: /about/ || anzhiyu-icon-paper-plane
+nav:
+  enable: false
+favicon: /images/avatar-magic-hat-v4.jpg
+avatar:
+  img: /images/avatar-magic-hat-v4.jpg
+  effect: false
+cover:
+  index_enable: true
+  aside_enable: true
+  archives_enable: true
+  position: left
+  default_cover:
+    - /images/hero.jpg
+error_404:
+  enable: true
+  subtitle: 找不到這一頁
+  background: /images/hero.jpg
+post_meta:
+  page:
+    date_type: created
+    date_format: simple
+    categories: true
+    tags: false
+    label: false
+  post:
+    date_type: created
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+    unread: false
+post_copyright:
+  enable: false
+reward:
+  enable: false
+footer:
+  owner:
+    enable: true
+    since: 2026
+  runtime:
+    enable: false
+  bdageitem:
+    enable: false
+  socialBar:
+    enable: false
+  list:
+    enable: false
+  footerBar:
+    enable: true
+    authorLink: /
+    cc:
+      enable: false
+    linkList:
+      - link: https://hexo.io/
+        text: 架構：Hexo
+      - link: https://github.com/anzhiyu-c/hexo-theme-anzhiyu
+        text: 主題：AnZhiYu
+    subTitle:
+      enable: false
+preloader:
+  enable: true
+  source: 3
+  avatar: /images/avatar-magic-hat-v4.jpg
+aside:
+  card_author:
+    enable: true
+    description: <div style="line-height:1.38;margin:0.6rem 0;color:rgba(255,255,255,0.8);">照實記錄做東西的過程，翻車也算。</div>
+    name_link: /
+  card_weixin:
+    enable: false
+  card_tags:
+    enable: false
+  card_archives:
+    enable: false
+  card_webinfo:
+    enable: true
+    post_count: true
+    last_push_date: true
+runtimeshow:
+  enable: false
+newest_comments:
+  enable: false
+home_top:
+  enable: false
+nav_music:
+  enable: false
+post_head_ai_description:
+  enable: false
+CDN:
+  internal_provider: local
+  third_party_provider: jsdelivr
+css_prefix: false
