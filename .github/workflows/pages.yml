@@ -13,7 +13,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,8 +23,6 @@ jobs:
       - run: python3 scripts/build_site.py .
       - run: npm ci
         working-directory: site
-      # Redefine 主題啟動時會連線查新版本，在 GitHub 上會卡住；擋掉這個網址讓它直接跳過
-      - run: echo "0.0.0.0 redefine-version.ohevan.com" | sudo tee -a /etc/hosts
       - run: npx hexo generate
         working-directory: site
       - uses: actions/upload-pages-artifact@v3
