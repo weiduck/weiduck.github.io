@@ -1,0 +1,91 @@
+# Solitude 主題設定（只寫跟預設不同的地方，其餘用主題預設）
+site:
+  name:
+    class: text
+    custom: 模術師葦達
+  icon: /images/avatar-magic-hat-v4.jpg
+nav:
+  group:
+  menu:
+    首頁: /
+    模術師週刊: /categories/weekly/
+    彙整: /archives/
+    關於: /about/
+  right:
+    random: false
+hometop:
+  enable: false
+aside:
+  home:
+    noSticky: "about"
+    Sticky: "allInfo"
+  post:
+    noSticky: "about"
+    Sticky: "newestPost"
+  page:
+    noSticky: "about"
+    Sticky: "newestPost"
+  position: 1
+  my_card:
+    author:
+      img: /images/avatar-magic-hat-v4.jpg
+      sticker:
+    description: 永遠要把人當成是目的。——康德
+    content: 照實記錄做東西的過程，翻車也算。
+    state:
+      morning: ✨ 早安
+      noon: 🍲 午餐時間
+      afternoon: 🌞 午安
+      night: 早點休息
+      goodnight: 晚安 😴
+    witty_words:
+    information:
+  siteinfo:
+    postcount: true
+    wordcount: false
+    pv: false
+    uv: false
+    updatetime: true
+    runtimeenable: false
+    runtime: "2026-12-18 00:00:00"
+page:
+  error: true
+  tags: true
+  categories: true
+  archives: 0
+  default:
+    cover:
+      - /images/hero.jpg
+post:
+  default:
+    cover:
+      - /images/hero.jpg
+    locate: 台灣
+    copyright:
+      enable: false
+  meta:
+    date: true
+    updated: false
+    locate: false
+    wordcount: false
+    readtime: false
+    pv: false
+    comment: false
+footer:
+  information:
+    author: false
+    left:
+    right:
+  group:
+  randomlink: false
+  beian:
+  links:
+errorpage:
+  img: /img/404.avif
+  text: 找不到這一頁
+comment:
+  use:
+  newest_comment:
+    enable: false
+
+css_prefix: false
