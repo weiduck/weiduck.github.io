@@ -15,6 +15,7 @@ index_generator:
 pagination_dir: page
 skip_render:
   - weiduck-weekly/**
+  - all-you-can-run/**
 category_map:
   模術師週刊: weekly
 theme: fluid
