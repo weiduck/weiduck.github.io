@@ -18,6 +18,7 @@ skip_render:
   - all-you-can-run/**
   - all-you-can-ski/**
   - all-you-can-ski-origin/**
+  - all-u-can-ski-origin/**
 category_map:
   模術師週刊: weekly
 theme: fluid
