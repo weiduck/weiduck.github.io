@@ -4,7 +4,7 @@ description: 模術師葦達的個人網誌。專欄「模術師週刊」每週�
 author: 模術師葦達
 language: zh-TW
 timezone: Asia/Taipei
-url: https://weiduck.github.io
+url: https://weiduck.cc
 root: /
 permalink: :title/
 new_post_name: :title.md
