@@ -7821,6 +7821,7 @@ function spawnAt(X,Z,heading,ci){
   X=clamp(X,XMIN+40,XMAX-40);Z=clamp(Z,ZMIN+40,ZMAX-40);
   P.set(X,groundH(X,Z),Z);V.set(0,0,0);R.heading=heading;R.mode='ride';R.air=false;R.steer=0;R.charge=0;R.jumpWas=false;R.sw=false;R.face=false;R.lastContact=T;R.stuck=0;
   groundN(X,Z,N);R.n.copy(N);F.set(Math.sin(heading),0,-Math.cos(heading));F.addScaledVector(N,-F.dot(N)).normalize();SD.crossVectors(F,N);groundQuat(R.q);
+  miniHeading=heading;miniT=-Infinity;
   spawnPt={x:X,z:Z,h:heading,ci:ci===undefined?-1:ci};
   ST.t=0;ST.dist=0;ST.top=0;ST.startY=P.y;ST.drop=0;ST.moving=false;
   trBroken=true;lift=null;rider.visible=true;camSnap=true;auto.ci=-1;
@@ -7883,7 +7884,7 @@ function updAudio(){if(!AC)return;const t=AC.currentTime,sp=V.length(),act=R.mod
   windG.gain.setTargetAtTime(act?Math.min(0.5,sp*sp/1600*0.42+0.015):(lift&&!paused?0.08:0),t,0.12);windF.frequency.setTargetAtTime(260+sp*38,t,0.15);
   carveG.gain.setTargetAtTime(act&&R.onSnow?clamp(R.slip*0.045+Math.abs(R.steer)*sp*0.006+(IN.brake?sp*0.02:0)+sp*0.0012,0,0.32):0,t,0.06);}
 
-// ================= 滑雪時右上角的小地圖 =================
+// ================= 滑雪時右下角的小地圖（前進方向朝上） =================
 const MAPW=720,MAPH=Math.round(MAPW*MH/MW),mapBase=document.createElement('canvas');mapBase.width=MAPW;mapBase.height=MAPH;
 const m2x=X=>(X-XMIN)/MW*MAPW,m2y=Z=>(Z-ZMIN)/MH*MAPH,_lp=V3(0,0,0);
 {const g=mapBase.getContext('2d'),id=g.createImageData(MAPW,MAPH),p=id.data,lx=SUN.x,ly=SUN.y,lz=SUN.z;
@@ -7897,13 +7898,51 @@ const m2x=X=>(X-XMIN)/MW*MAPW,m2y=Z=>(Z-ZMIN)/MH*MAPH,_lp=V3(0,0,0);
  for(const pass of[0,1])for(const c of courses){g.beginPath();for(let k=0;k<c.n;k++)k?g.lineTo(m2x(c.x[k]),m2y(c.z[k])):g.moveTo(m2x(c.x[k]),m2y(c.z[k]));g.strokeStyle=pass?DIFF[c.diff]:'rgba(255,255,255,.9)';g.lineWidth=(pass?2.6:5)*(c.sub?0.6:1);g.stroke();}
  g.setLineDash([6,4]);g.strokeStyle='#2b3440';g.lineWidth=1.6;for(const l of lifts){g.beginPath();l.C.forEach((c,i)=>i?g.lineTo(m2x(c.x),m2y(c.z)):g.moveTo(m2x(c.x),m2y(c.z)));g.stroke();}g.setLineDash([]);
  g.fillStyle='#ff6a1f';for(const k of kickers){const x=m2x(k.x),y=m2y(k.z);g.beginPath();g.moveTo(x,y-5);g.lineTo(x+4.5,y+3.5);g.lineTo(x-4.5,y+3.5);g.fill();}
- g.font='700 12px -apple-system,"PingFang TC",sans-serif';g.textAlign='center';g.textBaseline='middle';
- for(const c of courses){if(c.sub||c.total<MINLIST)continue;const k=(c.n*0.42)|0,x=m2x(c.x[k]),y=m2y(c.z[k]),w=g.measureText(c.name).width+10;g.fillStyle=DIFF[c.diff];g.beginPath();g.rect(x-w/2,y-9,w,18);g.fill();g.fillStyle='#fff';g.fillText(c.name,x,y+0.5);}
- g.font='600 11px -apple-system,"PingFang TC",sans-serif';lifts.forEach((l,li)=>{const c=liftPoint(l,l.total*(0.22+0.1*(li%3)),_lp);g.fillStyle='rgba(20,30,48,.85)';const w=g.measureText(l.zh).width+8,x=m2x(c.x),y=m2y(c.z);g.fillRect(x-w/2,y-8,w,16);g.fillStyle='#fff';g.fillText(l.zh,x,y+0.5);});}
-const miniG=$('mini').getContext('2d');
-function drawMini(){const S=248,span=330,px=span/MW*MAPW,py=span/MH*MAPH,x=m2x(P.x),y=m2y(P.z);
-  miniG.fillStyle='#dfe9f5';miniG.fillRect(0,0,S,S);miniG.drawImage(mapBase,x-px,y-py,px*2,py*2,0,0,S,S);
-  miniG.save();miniG.translate(S/2,S/2);miniG.rotate(R.heading);miniG.fillStyle='#ff5a1f';miniG.strokeStyle='#fff';miniG.lineWidth=3;miniG.beginPath();miniG.moveTo(0,-15);miniG.lineTo(10,11);miniG.lineTo(0,5);miniG.lineTo(-10,11);miniG.closePath();miniG.fill();miniG.stroke();miniG.restore();}
+}
+const miniG=$('mini').getContext('2d'),miniLabels=[];
+let miniHeading=0;
+miniG.font='700 18px -apple-system,"PingFang TC",sans-serif';
+miniG.textAlign='center';miniG.textBaseline='middle';
+function miniLabel(x,z,text,color){
+  miniLabels.push({x,z,text,color,w:miniG.measureText(text).width+12});
+}
+for(const c of courses){
+  if(c.sub||c.total<MINLIST)continue;
+  const k=(c.n*0.42)|0;
+  miniLabel(c.x[k],c.z[k],c.name,DIFF[c.diff]);
+}
+lifts.forEach((l,i)=>{
+  const p=liftPoint(l,l.total*(0.22+0.1*(i%3)),_lp);
+  miniLabel(p.x,p.z,l.zh,'rgba(20,30,48,.85)');
+});
+function drawMini(){
+  // X 向東，Z 向南。側滑或空中轉體時取實際水平速度，接近靜止時保留方向。
+  if(lift)miniHeading=R.heading;
+  else if(Math.hypot(V.x,V.z)>0.5)miniHeading=Math.atan2(V.x,-V.z);
+  const g=miniG,S=g.canvas.width,r=S/2,scale=r/330;
+  g.fillStyle='#dfe9f5';g.fillRect(0,0,S,S);
+  g.save();g.translate(r,r);
+  g.save();g.rotate(-miniHeading);
+  g.drawImage(mapBase,(XMIN-P.x)*scale,(ZMIN-P.z)*scale,MW*scale,MH*scale);
+  g.restore();
+
+  // 名牌只旋轉位置，文字保持水平，避開箭頭和其他名牌。
+  const cos=Math.cos(miniHeading)*scale,sin=Math.sin(miniHeading)*scale,shown=[];
+  for(const label of miniLabels){
+    const dx=label.x-P.x,dz=label.z-P.z,w=label.w;
+    if(dx*dx+dz*dz>330*330)continue;
+    const x=dx*cos+dz*sin,y=dz*cos-dx*sin;
+    if(Math.hypot(Math.abs(x)+w/2,Math.abs(y)+13)>r-2)continue;
+    if(Math.abs(x)<w/2+15&&Math.abs(y)<31)continue;
+    if(shown.some(a=>Math.abs(x-a.x)<(w+a.w)/2+4&&Math.abs(y-a.y)<29))continue;
+    shown.push({x,y,w});
+    g.fillStyle=label.color;g.fillRect(x-w/2,y-13,w,26);
+    g.fillStyle='#fff';g.fillText(label.text,x,y+1);
+  }
+  g.fillStyle='#ff5a1f';g.strokeStyle='#fff';g.lineWidth=3;
+  g.beginPath();g.moveTo(0,-15);g.lineTo(10,11);g.lineTo(0,5);g.lineTo(-10,11);
+  g.closePath();g.fill();g.stroke();g.restore();
+}
 
 // ================= 兩個狀態：地圖（look）和滑雪 =================
 let look=true,helpOpen=false,started=false,sel=-1,selL=-1,selM=-1;
@@ -8305,6 +8344,7 @@ function updateRider(dt){
 function tr_(sp){return R.steer*Math.min(K.turnMax,K.turnK/Math.max(sp,3));}
 function updateHud(now){
   if(toastT&&now>toastT){$('toast').style.opacity=0;toastT=0;}
+  if(!look&&(miniT===-Infinity||(!paused&&now-miniT>=32))){miniT=now;drawMini();}
   if(now-hudT<90)return;hudT=now;
   const kmh=lift?0:V.length()*3.6;$('spd').textContent=Math.round(kmh);
   const mm=(ST.t/60)|0,ss=(ST.t%60)|0;
@@ -8318,7 +8358,6 @@ function updateHud(now){
     else if(l&&V.length()<9&&!auto.on){pe.style.display='block';pe.innerHTML='<kbd>E</kbd>搭 '+l.zh+' 上山'+(BD.ok?'（或雙手舉高）':'');}
     else pe.style.display='none';}
   const ce=$('charge');if(R.charge>0.02&&R.mode==='ride'){ce.style.display='block';ce.firstChild.style.width=(R.charge*100)+'%';}else ce.style.display='none';
-  if(now-miniT>120){miniT=now;drawMini();}
 }
 function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 on('resize',resize);resize();
