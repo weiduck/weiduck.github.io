@@ -5479,10 +5479,113 @@ body{height:100vh;min-height:400px;position:relative}
   #stage .wordmark small{font-size:8px}
 }
 
+/* 手機選場。平板和桌機沿用原本的首頁，滑行畫面不套用這組尺寸。 */
+#pick #phoneHelp,#pick .phoneMeta{display:none}
+@media (max-width:540px), (orientation:landscape) and (max-height:500px) and (max-width:1000px){
+  #pick{
+    --g:clamp(8px,1.35dvh,14px);
+    --edge:clamp(12px,3.6vw,20px);
+    --inset:clamp(15px,4.5vw,22px);
+    --name:clamp(22px,6.4vw,31px);
+    --size:clamp(12px,3.25vw,15px);
+    --cols-phone:1;
+    --step:clamp(7px,1.2dvh,14px);
+    bottom:auto;height:100vh;height:100dvh;
+    background:linear-gradient(145deg,#152f4b,#081b31 55%,#0a1f36);
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  }
+  #pick .in{
+    min-height:100%;gap:var(--g);
+    padding:max(var(--g),env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right))
+            max(var(--edge),env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));
+  }
+  #pick header{flex-wrap:nowrap;gap:4px;padding:3px 1px}
+  #pick h1{display:grid;grid-template-columns:auto auto;row-gap:4px;font-size:clamp(20px,5.6vw,26px);letter-spacing:.07em}
+  #pick h1 svg{grid-row:1/3;width:40px;height:auto;margin-right:9px}
+  #pick h1 small{grid-column:2;font:750 9px/1.1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.22em;margin:0;color:#c2daef}
+  #pick #phoneHelp{
+    display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 13px;
+    border-radius:24px;border:1px solid #c6e1ff3b;background:#ffffff0c;color:#f1f8ff;
+    font:inherit;font-size:13px;font-weight:650;cursor:pointer;touch-action:manipulation;
+  }
+  #pick #phoneHelp svg{width:17px;height:17px}
+  #pick #foot,#pick #psub,#pick .rc :is(.no,.nt,.pl),#pick .rc .st div:nth-child(n+3),
+  #pick #card-indoor .st div:nth-child(2){display:none}
+  #pick #grid{grid-template-columns:repeat(var(--cols-phone),minmax(0,1fr));grid-auto-rows:minmax(88px,1fr);gap:var(--g)}
+  #pick .rc{
+    align-items:center;isolation:isolate;touch-action:manipulation;background:#0b233e;
+    border-radius:17px;box-shadow:0 3px 10px #02122533;
+  }
+  #pick .rc img{left:auto;width:65%;object-position:50% 62%;mask-image:linear-gradient(90deg,transparent,#000 33%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 33%)}
+  #pick .rc::after{
+    background:linear-gradient(90deg,#112e4dd9 0%,#132f50d9 39%,#10284400 65%),
+               linear-gradient(0deg,#071b355c,transparent 46%);
+    box-shadow:inset 0 0 0 1px #c9e7ff26;border-radius:inherit;
+  }
+  #pick .rc .bd{display:grid;align-content:center;gap:var(--step);padding:5px var(--inset);background:none;text-shadow:0 1px 4px #071e34aa}
+  #pick .rc .phoneMeta{display:flex;align-items:center;gap:7px;font-size:var(--size);color:#deefff;font-weight:600;line-height:1.2}
+  #pick .phoneMeta::before{content:"";width:14px;height:3px;border-radius:3px;background:#ff803d}
+  #pick .rc .nm{font-size:var(--name);line-height:1.16;letter-spacing:.045em;white-space:nowrap}
+  #pick .rc .st{display:flex;gap:0;align-items:center;flex-wrap:nowrap;font-size:var(--size);margin:0;line-height:1.2;white-space:nowrap}
+  #pick .rc .st span{opacity:1;color:#d9ebfb}
+  #pick .rc .st b{margin-left:4px;font-size:1.12em}
+  #pick .rc .st i{font-size:.88em;margin-left:2px}
+  #pick .rc .st div+div{border-left:1px solid #dfedff66;padding-left:9px;margin-left:9px}
+  #pick .rc .bd::after{
+    content:"";position:absolute;top:50%;right:12px;transform:translateY(-50%);width:30px;height:30px;
+    border:1px solid #fff7;border-radius:50%;background:#081f3ba8 center/16px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m7 4 6 6-6 6' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  #pick .rc:hover:not(:focus-visible){outline:none}
+  #pick .rc:hover img{transform:none}
+  #pick .rc:active .bd::after,#pick #phoneHelp:active{background-color:#e45f23}
+  #pick .rc:active{transform:scale(.986)}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:1000px){
+  #pick{--cols-phone:2;--edge:12px;--inset:14px;--name:clamp(19px,2.9vw,26px);--size:12px;--step:clamp(6px,2dvh,10px)}
+  #pick header{padding:0}
+  #pick h1{font-size:20px}
+  #pick h1 svg{width:34px}
+  #pick h1 small{font-size:8px}
+  #pick .in{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+@media (max-width:360px),(orientation:landscape) and (max-width:700px) and (max-height:500px){
+  #pick{--inset:12px;--size:11.5px;--step:6px;--name:20px}
+  #pick .rc .st div+div{margin-left:6px;padding-left:6px}
+  #pick .rc .bd::after{width:24px;height:24px;right:8px}
+  #pick h1 svg{width:32px;margin-right:6px}
+  #pick #phoneHelp{padding:0 9px;font-size:12px;gap:4px}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:560px){
+  #pick{--inset:10px;--name:18px;--size:11px;--edge:8px}
+  #pick .rc .phoneMeta{gap:4px}
+  #pick .phoneMeta::before{width:8px}
+  #pick .rc .bd::after{width:20px;height:20px;right:6px;background-size:13px}
+  #pick .rc img{width:59%}
+  #pick .rc .st div+div{margin-left:4px;padding-left:4px}
+}
+#phoneGuide{background:#112b46;color:white;border:1px solid #ffffff38;border-radius:22px;padding:20px;width:min(370px,92vw);max-height:86vh;max-height:86dvh;overflow:auto;touch-action:pan-y;line-height:1.55}
+#phoneGuide::backdrop{background:#031426ac}
+#phoneGuide h2{font-size:21px;margin:0 0 10px}
+#phoneGuide p{font-size:14px;margin:6px 0}
+#phoneGuide #phoneNotes{color:#b8d0e6;font-size:12px;margin:13px 0;border-top:1px solid #ffffff29;padding-top:10px}
+#phoneGuide button{width:100%;height:44px;border:0;border-radius:12px;background:#ff803d;color:#112337;font:inherit;font-weight:750;cursor:pointer}
+
 </style>
 </head>
 <body>
-<div id="pick" hidden><div class="in"><header><h1 id="ptitle"></h1><p id="psub"></p></header><nav id="rg" aria-label="地區"></nav>
+<div id="pick" hidden><div class="in"><header><h1 id="ptitle"></h1><p id="psub"></p><button type="button" id="phoneHelp" aria-haspopup="dialog" aria-controls="phoneGuide">
+  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="8.5"/><path d="M7.5 7.4a2.55 2.55 0 1 1 4.1 2.1C10.5 10.3 10 10.6 10 12M10 14.5h.01"/></svg>怎麼玩
+</button>
+<dialog id="phoneGuide" aria-labelledby="phoneTitle">
+  <h2 id="phoneTitle">手機怎麼玩</h2>
+  <p>點一張圖選場地，再選「看示範」或自己滑。</p>
+  <p><b>轉彎</b>　在螢幕左半邊左右拖曳。</p>
+  <p><b>加速與煞車</b>　往上推加速，往下拉煞車。</p>
+  <p><b>跳躍</b>　按住「跳」蓄力，放開起跳。</p>
+  <p id="phoneNotes"></p>
+  <form method="dialog"><button>回到選場</button></form>
+</dialog></header><nav id="rg" aria-label="地區"></nav>
 <div id="grid"></div><div id="foot"></div></div></div>
 <div id="stage" hidden>
 <canvas id="c" tabindex="0"></canvas>
@@ -5579,14 +5682,22 @@ function setReg(i){reg=i;const ids=REG[i].ids,n=ids.length;
   $('grid').style.setProperty('--cols',n<=2?n:n===4?2:n<=9?3:4);pick.scrollTop=0;}
 $('ptitle').innerHTML=stage.querySelector('.wordmark svg').outerHTML+esc(SITE.title)+'<small>'+esc(SITE.en)+'</small>';
 $('psub').innerHTML=esc(SITE.sub||'')+(REG.length>1?'<span class="kh">　按 <kbd>'+RK[0]+'</kbd>–<kbd>'+RK[REG.length-1]+'</kbd> 換地區，數字鍵直接進去</span>':'<span class="kh">　按 <kbd>1</kbd>–<kbd>'+Math.min(9,RS.length)+'</kbd> 直接進去</span>');$('foot').textContent=(SITE.foot||[]).join('');
+const guide=$('phoneGuide');
+$('phoneHelp').onclick=()=>guide.showModal();
+$('phoneNotes').textContent=$('foot').textContent;
 REG.forEach((g,gi)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<kbd>'+RK[gi]+'</kbd>'+esc(g.n)+'<i>'+g.ids.length+' 座</i>';b.onclick=()=>{setReg(gi);b.blur();};$('rg').appendChild(b);});$('rg').hidden=REG.length<2;
 REG.forEach((g,gi)=>inReg(gi).forEach((r,i)=>{const b=document.createElement('button');b.className='rc'+(r.off?' off':'');b.id='card-'+r.id;
   b.innerHTML=(r.img?'<img alt="" src="'+r.img+'">':'')+(i<9?'<span class="no">'+(i+1)+'</span>':'')+(r.off||r.note?'<span class="nt">'+esc(r.off||r.note)+'</span>':'')
     +'<div class="bd"><div class="nm">'+esc(r.name)+'</div><div class="pl">'+esc(r.place)+'</div><div class="st">'+(r.stats||[]).map(s=>'<div><span>'+esc(s.n)+'</span><b>'+esc(s.v)+'<i>'+esc(s.u)+'</i></b></div>').join('')+'</div></div>';
+  // 手機只排一行地點或特色，原始地點留在介紹頁。
+  const meta=document.createElement('span');meta.className='phoneMeta';
+  const country=r.place.split('　')[0];
+  meta.textContent=r.off||(r.note?(r.place.includes('　')?country+' ・ '+r.note:r.note):r.place.replace('　',' ・ '));
+  b.querySelector('.bd').prepend(meta);
   if(r.off)b.disabled=true;else b.onclick=()=>show(r.id);$('grid').appendChild(b);}));
 setReg(0);
 // 首頁的按鍵：Q、W、E…＝換地區，數字＝直接進去，方向鍵＝換一張（到頭就換到隔壁地區；Enter 進去）
-addEventListener('keydown',e=>{if(pick.hidden||busy||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+addEventListener('keydown',e=>{if(guide.open||pick.hidden||busy||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
   const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code),r=m&&inReg(reg)[m[1]-1];if(r){if(!r.off){e.preventDefault();e.stopImmediatePropagation();show(r.id);}return;}
   const q=/^Key([A-Z])$/.exec(e.code),g=q?RK.indexOf(q[1]):-1;if(REG.length>1&&g>=0&&g<REG.length){e.preventDefault();e.stopImmediatePropagation();setReg(g);return;}
   const c=[...document.querySelectorAll('.rc:not(.off):not([hidden])')],i=c.indexOf(document.activeElement),w=getComputedStyle($('grid')).gridTemplateColumns.split(' ').length,d={ArrowRight:1,ArrowLeft:-1,ArrowDown:w,ArrowUp:-w}[e.code];
@@ -5603,6 +5714,7 @@ function getData(r){const el=$('d-'+r.id);if(el)return Promise.resolve(JSON.pars
 function fail(msg){const l=$('load');l.style.display='flex';l.innerHTML='<b style="max-width:80%;text-align:center">'+esc(msg)+'</b>'+(ONE?'':'<button class="go" id="failback">← 回首頁</button>');const b=$('failback');if(b)b.onclick=()=>show('');}
 async function show(id){
   if(busy||id===cur)return;
+  if(guide.open)guide.close();
   if(ctl){ctl.abort();ctl=null;}
   cur=id;setHash(id);stage.innerHTML=TPL;stage.className='';$('pback').hidden=ONE;$('pback').onclick=leave;
   if(!id){stage.hidden=true;pick.hidden=false;document.title=SITE.title+' '+SITE.en;return;}
